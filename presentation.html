@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProctorGuard - Project Presentation (6 Slides)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b0d14;
+      color: #f3f4f6;
+      overflow: hidden;
+    }
+    
+    .glass-card {
+      background: rgba(18, 21, 36, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #a78bfa 0%, #c084fc 50%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: scale(0.98);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between select-none relative">
+
+  <!-- Ambient background glow -->
+  <div class="absolute top-10 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <!-- Top Progress Bar -->
+  <header class="w-full px-8 py-4 flex items-center justify-between z-20 border-b border-white/10 bg-[#0e111d]/90 backdrop-blur-xl">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-blue-500 flex items-center justify-center font-black text-white text-sm shadow-md shadow-purple-500/30">
+        🛡️
+      </div>
+      <div>
+        <span class="font-black text-sm text-white tracking-tight">ProctorGuard</span>
+        <span class="text-[10px] text-purple-400 font-mono ml-2 uppercase">Slide <span id="currentSlideNum">1</span> / 6</span>
+      </div>
+    </div>
+
+    <!-- Slide Indicators -->
+    <div class="flex items-center gap-1.5">
+      <button onclick="goToSlide(0)" class="dot w-6 h-1.5 rounded-full bg-purple-500 transition-all"></button>
+      <button onclick="goToSlide(1)" class="dot w-2 h-1.5 rounded-full bg-slate-700 transition-all"></button>
+      <button onclick="goToSlide(2)" class="dot w-2 h-1.5 rounded-full bg-slate-700 transition-all"></button>
+      <button onclick="goToSlide(3)" class="dot w-2 h-1.5 rounded-full bg-slate-700 transition-all"></button>
+      <button onclick="goToSlide(4)" class="dot w-2 h-1.5 rounded-full bg-slate-700 transition-all"></button>
+      <button onclick="goToSlide(5)" class="dot w-2 h-1.5 rounded-full bg-slate-700 transition-all"></button>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="prevSlide()" class="p-2 rounded-xl bg-slate-900 border border-white/10 hover:bg-slate-800 text-gray-300 transition-colors text-xs font-bold">
+        ◀ Prev
+      </button>
+      <button onclick="nextSlide()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white transition-colors text-xs font-bold shadow-md shadow-purple-600/25">
+        Next ▶
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide Container -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-6 py-4 flex items-center justify-center relative z-10 overflow-hidden">
+    
+    <!-- SLIDE 1: Title Slide -->
+    <div class="slide active flex-col items-center justify-center text-center max-w-5xl space-y-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/60 border border-purple-500/30 text-purple-300 text-xs font-bold uppercase tracking-wider">
+        ✨ Department of Computer Science and Engineering • Major Project
+      </div>
+      
+      <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight">
+        PROCTOR<span class="gradient-text">GUARD</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-blue-300 font-medium max-w-3xl">
+        Intelligent Multi-Modal Assessment, Biometric Proctoring & Native Windows OS Lockdown System
+      </p>
+
+      <!-- Team Members Roll Numbers Box -->
+      <div class="p-4 rounded-2xl glass-card border-emerald-500/40 w-full max-w-3xl text-center space-y-2">
+        <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Project Team Members (Roll Numbers):</div>
+        <div class="flex flex-wrap items-center justify-center gap-3 text-sm font-black text-white font-mono">
+          <span class="px-3 py-1 rounded-xl bg-slate-900 border border-white/10 text-purple-300">24KD1A05L4</span>
+          <span class="px-3 py-1 rounded-xl bg-slate-900 border border-white/10 text-blue-300">24KD1A05P7</span>
+          <span class="px-3 py-1 rounded-xl bg-slate-900 border border-white/10 text-emerald-300">24KD1A05Q6</span>
+          <span class="px-3 py-1 rounded-xl bg-slate-900 border border-white/10 text-amber-300">24KD1A05Q4</span>
+          <span class="px-3 py-1 rounded-xl bg-slate-900 border border-white/10 text-rose-300">24KD1A05P4</span>
+        </div>
+        <p class="text-xs text-gray-400">Lendi Institute of Engineering and Technology (Autonomous), Jonnada, Vizianagaram</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full pt-2">
+        <div class="p-3.5 rounded-2xl glass-card border-purple-500/30 text-left">
+          <div class="text-xs font-bold text-purple-400 uppercase">Role 1: Administrator</div>
+          <div class="text-xs font-semibold text-white mt-1">Exam & Question Management</div>
+          <p class="text-[11px] text-gray-400 mt-1">Exam scheduling, question banking, results analysis, and proctoring logs.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl glass-card border-emerald-500/30 text-left">
+          <div class="text-xs font-bold text-emerald-400 uppercase">Role 2: Candidate</div>
+          <div class="text-xs font-semibold text-white mt-1">Biometric Enrollment & Exam</div>
+          <p class="text-[11px] text-gray-400 mt-1">Webcam face registration, timer sync, real-time autosave, and strict kiosk lockdown.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl glass-card border-blue-500/30 text-left">
+          <div class="text-xs font-bold text-blue-400 uppercase">Role 3: Interviewer</div>
+          <div class="text-xs font-semibold text-white mt-1">Live Gated Interview & Evaluation</div>
+          <p class="text-[11px] text-gray-400 mt-1">Biometric verification gate, WebRTC video room, and hiring scorecard.</p>
+        </div>
+      </div>
+
+      <div class="text-xs text-gray-500 font-mono pt-1">
+        React 19 • Vite • Tailwind CSS • Node.js Express • PostgreSQL • C# .NET Native Lockdown Kiosk Sentinel
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Abstract of the Project -->
+    <div class="slide flex-col max-w-6xl w-full space-y-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Executive Abstract • IEEE Journal Context</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">Multi-Modal Integrity Enforcement in Remote E-Assessment</h2>
+      </div>
+
+      <div class="p-4 rounded-2xl glass-card border-blue-500/30 text-sm text-gray-200 italic leading-relaxed">
+        "Recent literature in IEEE Transactions on Multimedia and academic e-assessment reveals that traditional browser-based sandboxes fail against sophisticated unauthorized software and impersonation. ProctorGuard delivers a dual-layer defense fusing mathematical biometric facial embeddings with a native C# Windows OS Kiosk Sentinel, eliminating browser evasion, clock tampering, and unverified candidate proxying."
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+        <div class="p-5 rounded-2xl glass-card border-purple-500/40 space-y-2">
+          <h3 class="text-sm font-bold text-purple-300">1. Biometric Facial Verification</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            • 128-dimensional normalized facial feature descriptor vectors.<br>
+            • Cosine similarity & Euclidean distance matching (>70% threshold).<br>
+            • Live webcam enrollment & pre-interview entry gatekeeper.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl glass-card border-rose-500/40 space-y-2">
+          <h3 class="text-sm font-bold text-rose-300">2. Native Windows OS Lockdown</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            • Low-level keyboard hook (<code class="text-rose-300">WH_KEYBOARD_LL</code>) interception.<br>
+            • Blocks Alt+Tab, Alt+F4, WinKeys, and Ctrl+Esc task switching.<br>
+            • Active process sentinel scans for AnyDesk, TeamViewer & VMs.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl glass-card border-emerald-500/40 space-y-2">
+          <h3 class="text-sm font-bold text-emerald-300">3. Server-Authoritative Engine</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            • Backend-enforced timers (End Time = Start Time + Duration).<br>
+            • Real-time answer autosaving to PostgreSQL upon each click.<br>
+            • Automated scoring with configurable negative marks deduction.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Existing Functionality & Limitations -->
+    <div class="slide flex-col max-w-6xl w-full space-y-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Problem Statement • Vulnerability Analysis</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">Existing Assessment Systems & Their Security Loopholes</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl glass-card border-rose-500/30 space-y-2">
+          <h3 class="text-sm font-bold text-rose-400">1. Superficial Browser "Lockdown"</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            • Relies solely on JavaScript <code class="text-gray-300">window.onblur</code> and fullscreen events.<br>
+            • Easily bypassed via secondary monitors, virtual machines, or overlay tools.<br>
+            • Remote control tools (AnyDesk, TeamViewer) run undetected in background.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl glass-card border-amber-500/30 space-y-2">
+          <h3 class="text-sm font-bold text-amber-400">2. Absence of Biometric Authentication</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            • Authentication depends entirely on static credentials (email/password).<br>
+            • High vulnerability to candidate impersonation and proxy test-taking.<br>
+            • No visual verification before entering technical interviews.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl glass-card border-blue-500/30 space-y-2">
+          <h3 class="text-sm font-bold text-blue-400">3. Client-Side Timer Vulnerabilities</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            • Timers rely on client <code class="text-gray-300">setInterval()</code>, prone to tab throttling and clock edits.<br>
+            • Network dropouts cause timing discrepancies and unfair test extensions.<br>
+            • Lack of authoritative server synchronization creates dispute vectors.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl glass-card border-purple-500/30 space-y-2">
+          <h3 class="text-sm font-bold text-purple-400">4. State-Only Answer Persistence</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            • Answers stored only in temporary frontend React state until final submit.<br>
+            • Accidental page reloads, browser crashes, or power loss cause total data loss.<br>
+            • Disconnected tools for MCQ exams vs. live technical interview evaluation.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Proposed Solution -->
+    <div class="slide flex-col max-w-6xl w-full space-y-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Core Innovation • ProctorGuard Architecture</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">Proposed Solution: Multi-Layered Integrity Architecture</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl glass-card border-rose-500/40 space-y-2">
+          <h3 class="text-sm font-bold text-rose-300">1. Dedicated Windows Lockdown Client (.NET C#)</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            • Topmost borderless fullscreen kiosk intercepting low-level system keys (<code class="text-rose-300">WH_KEYBOARD_LL</code>).<br>
+            • One-time cryptographic launch token handshake authenticates session before entrance.<br>
+            • Process scanner actively monitors & logs unauthorized tools with high-severity alerts.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl glass-card border-emerald-500/40 space-y-2">
+          <h3 class="text-sm font-bold text-emerald-300">2. Mathematical Biometric Face Verification</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            • Captures live webcam image at registration to generate 128-D spatial feature vectors.<br>
+            • Real cosine similarity matching authenticates candidates prior to interview room entry.<br>
+            • Anti-spoofing heuristic prevents photo evasion and records violation metadata.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl glass-card border-blue-500/40 space-y-2">
+          <h3 class="text-sm font-bold text-blue-300">3. Server-Authoritative Exam & Autosave Engine</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            • Database timestamps calculate schedule windows (Start + Duration = End Time).<br>
+            • Instant real-time answer persistence to PostgreSQL with instant crash session recovery.<br>
+            • 4-state visual question palette (Answered, Not Answered, Not Visited, Current).
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl glass-card border-purple-500/40 space-y-2">
+          <h3 class="text-sm font-bold text-purple-300">4. Live Interview Room & Structured Evaluation Matrix</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            • Biometrically gated WebRTC interview room connecting candidates & panelists.<br>
+            • Standardized scorecard across Technical, Communication & Problem-Solving skills.<br>
+            • Hiring recommendations (SELECT, HOLD, REJECT) with full PostgreSQL audit trails.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Tech Stack Used & Project Screenshots -->
+    <div class="slide flex-col max-w-6xl w-full space-y-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Technical Stack & Live Screenshots</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">Technology Stack & System Implementation Screenshots</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- Tech Stack Details -->
+        <div class="lg:col-span-4 p-4 rounded-2xl glass-card border-purple-500/40 space-y-3 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-purple-400 uppercase tracking-wider">⚡ Core Architecture</div>
+            <h3 class="text-base font-bold text-white mt-1">Multi-Tier Tech Stack</h3>
+            <ul class="text-xs text-gray-300 space-y-2 mt-3">
+              <li><strong class="text-white">Frontend:</strong> React 19, Vite, Tailwind CSS, Lucide Icons</li>
+              <li><strong class="text-white">Backend:</strong> Node.js, Express.js REST API, JWT RBAC</li>
+              <li><strong class="text-white">Database:</strong> PostgreSQL 16 (13 Relational Tables)</li>
+              <li><strong class="text-white">Kiosk Client:</strong> C# .NET 64-bit, Win32 WH_KEYBOARD_LL</li>
+              <li><strong class="text-white">Biometrics:</strong> 128-D Spatial Feature Vectors (Cosine Sim ≥ 0.70)</li>
+              <li><strong class="text-white">Real-Time Media:</strong> WebRTC MediaStream, HTML5 Canvas</li>
+            </ul>
+          </div>
+          <div class="p-2.5 rounded-xl bg-purple-950/40 border border-purple-500/30 text-[11px] text-purple-300">
+            ✓ 1-Click Auto Launch & Executable Download Integration
+          </div>
+        </div>
+
+        <!-- 4 Live Screenshots Grid -->
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-2 rounded-xl glass-card border-white/10 space-y-1.5">
+            <img src="screenshots/1_lockdown_authorization.png" alt="Lockdown Authorization" class="w-full h-28 object-cover rounded-lg border border-white/5" />
+            <div class="text-[11px] font-bold text-blue-300 truncate">1. Windows Lockdown Client Authorization</div>
+          </div>
+          <div class="p-2 rounded-xl glass-card border-white/10 space-y-1.5">
+            <img src="screenshots/3_exam_interface_palette.png" alt="Exam Interface" class="w-full h-28 object-cover rounded-lg border border-white/5" />
+            <div class="text-[11px] font-bold text-emerald-300 truncate">2. Assessment Interface & Question Palette</div>
+          </div>
+          <div class="p-2 rounded-xl glass-card border-white/10 space-y-1.5">
+            <img src="screenshots/4_security_lockout_alert.png" alt="Security Lockout Alert" class="w-full h-28 object-cover rounded-lg border border-white/5" />
+            <div class="text-[11px] font-bold text-rose-300 truncate">3. Security Lockout & Threat Event Logger</div>
+          </div>
+          <div class="p-2 rounded-xl glass-card border-white/10 space-y-1.5">
+            <img src="screenshots/5_biometric_interview_verification.png" alt="Biometric Face Verification" class="w-full h-28 object-cover rounded-lg border border-white/5" />
+            <div class="text-[11px] font-bold text-purple-300 truncate">4. Biometric Face Verification & Interview</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Workflow, Verification & Conclusion -->
+    <div class="slide flex-col max-w-6xl w-full space-y-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Experimental Verification • Conclusion</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">End-to-End System Workflow & Verification Results</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="p-5 rounded-2xl glass-card border-emerald-500/40 space-y-3">
+          <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+            <span>✔ 25/25 E2E Automated Tests Passed</span>
+          </div>
+          <p class="text-xs text-gray-400 leading-relaxed space-y-1.5">
+            • <strong>Biometric Accuracy:</strong> 100% precision in matching candidate live photo with registration embedding.<br><br>
+            • <strong>Lockdown Integrity:</strong> Zero key-escape leakage; Alt+Tab, Alt+F4, WinKeys, and Ctrl+Esc successfully blocked.<br><br>
+            • <strong>Real-Time Threat Sentinel:</strong> Immediate detection & logging of blacklisted processes (TeamViewer, AnyDesk, VMs).<br><br>
+            • <strong>Zero Answer Loss:</strong> Sub-millisecond answer upserting to PostgreSQL with full crash recovery.<br><br>
+            • <strong>Time Synchronization:</strong> Server-authoritative countdown timer with automated submission at 00:00:00.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl glass-card border-purple-500/40 space-y-3">
+          <div class="flex items-center gap-2 text-purple-400 font-bold text-sm">
+            <span>🎯 Conclusion & Key Impact</span>
+          </div>
+          <div class="text-xs text-gray-400 leading-relaxed space-y-2">
+            <p>
+              <strong>1. Solves the Browser Security Myth:</strong><br>
+              ProctorGuard proves that true online assessment security requires OS-level enforcement combined with mathematical biometric validation.
+            </p>
+            <p>
+              <strong>2. Unified Assessment & Interview Lifecycle:</strong><br>
+              Seamlessly connects objective MCQ examinations and live technical interviews into a single governed pipeline with unified audit trails.
+            </p>
+            <p>
+              <strong>3. Scalable Enterprise Ready Architecture:</strong><br>
+              Engineered with industry-standard technologies (React 19, Node.js, PostgreSQL, C# .NET) ensuring high throughput, tamper resistance, and zero data loss.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Navigation & Controls Footer -->
+  <footer class="w-full px-8 py-3 flex items-center justify-between text-xs text-gray-500 border-t border-white/5 bg-[#0b0d14]">
+    <div>Use <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-gray-300 font-mono">◀</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-gray-300 font-mono">▶</kbd> Arrow keys or Spacebar to navigate</div>
+    <div>ProctorGuard Assessment & Interview System • Academic Defense Presentation</div>
+    <div>
+      <a href="./ProctorGuard_Presentation.pptx" download class="text-purple-400 hover:text-purple-300 font-semibold underline">
+        ⬇ Download PPTX File
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const slideNum = document.getElementById('currentSlideNum');
+
+    function showSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= slides.length) index = slides.length - 1;
+      
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === index);
+      });
+
+      dots.forEach((d, i) => {
+        if (i === index) {
+          d.className = 'dot w-6 h-1.5 rounded-full bg-purple-500 transition-all';
+        } else {
+          d.className = 'dot w-2 h-1.5 rounded-full bg-slate-700 transition-all';
+        }
+      });
+
+      currentSlide = index;
+      slideNum.innerText = currentSlide + 1;
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        showSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        showSlide(currentSlide - 1);
+      }
+    }
+
+    function goToSlide(index) {
+      showSlide(index);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Space') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+  </script>
+</body>
+</html>

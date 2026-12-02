@@ -1,0 +1,23 @@
+{
+  "name": "proctorguard-desktop",
+  "version": "1.0.0",
+  "description": "ProctorGuard - Secure Online Assessment & Interview Platform Desktop Application",
+  "private": true,
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron desktop/main.js",
+    "desktop": "electron desktop/main.js",
+    "desktop:dev": "concurrently -k \"node backend/server.js\" \"npm --prefix frontend run dev\" \"wait-on http://localhost:5173 && electron desktop/main.js\"",
+    "build:frontend": "npm --prefix frontend run build",
+    "package:desktop": "node package_desktop.js",
+    "test:e2e": "node backend/test_e2e.js",
+    "dev:backend": "node backend/server.js",
+    "dev:frontend": "npm --prefix frontend run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.6",
+    "electron": "^45.2.1",
+    "nodemon": "^3.1.14",
+    "wait-on": "^9.5.1"
+  }
+}
